@@ -1,0 +1,22 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Ekstrak ZIP
+        run: unzip -oq SPD-ModMenu-1.zip && unzip -oq SPD-ModMenu-2.zip
+      - name: Build
+        run: |
+          cd SPD-ModMenu
+          chmod +x gradlew
+          ./gradlew android:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SPD-ModMenu-APK
+          path: SPD-ModMenu/android/build/outputs/apk/debug/*.apk
